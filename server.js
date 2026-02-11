@@ -67,6 +67,16 @@ app.get("/", (req, res) => {
   });
 });
 
+/**
+ * Handle POST / (often mistaken for /honey-pot)
+ */
+app.post("/", (req, res) => {
+  res.status(400).json({
+    error: "Invalid endpoint. Please use POST /honey-pot to interact with the honeypot agent.",
+    documentation: "https://github.com/deeneshkumar/vista_honeypot#api-documentation"
+  });
+});
+
 // Prevent 404 for favicon
 app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
 
