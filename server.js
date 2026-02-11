@@ -67,6 +67,9 @@ app.get("/", (req, res) => {
   });
 });
 
+// Prevent 404 for favicon
+app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
+
 /**
  * POST /honey-pot
  *
